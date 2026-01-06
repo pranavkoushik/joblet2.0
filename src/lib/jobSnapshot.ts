@@ -1,8 +1,15 @@
 // Auto-generated snapshot for instant loading
+<<<<<<< HEAD
 // Generated on 2026-01-05T12:03:09.504Z
 
 export const jobSnapshotXml = `<snapshot><job>
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+// Generated on 2026-01-06T12:24:02.722Z
+
+export const jobSnapshotXml = `<snapshot><job>
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[USA]]></country>
   <city><![CDATA[Remote]]></city>
@@ -22,7 +29,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Houston]]></city>
@@ -42,7 +53,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[Texas]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -62,7 +77,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -82,7 +101,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -102,7 +125,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -122,7 +149,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -142,7 +173,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -162,7 +197,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -182,7 +221,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -202,7 +245,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -222,7 +269,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -242,7 +293,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -262,7 +317,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -282,7 +341,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -302,7 +365,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -322,7 +389,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -342,7 +413,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -362,7 +437,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -382,7 +461,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -402,7 +485,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -422,7 +509,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -442,7 +533,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -462,7 +557,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -482,7 +581,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -502,7 +605,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[New York City]]></city>
@@ -522,7 +629,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[New York City]]></city>
@@ -542,7 +653,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -562,7 +677,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -582,7 +701,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -602,7 +725,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -622,7 +749,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[New York City]]></city>
@@ -642,7 +773,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -662,7 +797,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Los Angeles]]></city>
@@ -682,7 +821,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -702,7 +845,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -722,7 +869,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -742,7 +893,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -762,7 +917,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -782,7 +941,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -802,7 +965,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -822,7 +989,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -842,7 +1013,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -862,7 +1037,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[New York City]]></city>
@@ -882,7 +1061,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Queens]]></city>
@@ -902,7 +1085,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[San Diego]]></city>
@@ -922,7 +1109,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[California]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[New York City]]></city>
@@ -942,7 +1133,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>
@@ -962,7 +1157,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Brooklyn]]></city>
@@ -982,7 +1181,11 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[New York]]></state>
   <category><![CDATA[]]></category>
 </job><job>
+<<<<<<< HEAD
   <date><![CDATA[2026-01-05 10:21:56.000 UTC]]></date>
+=======
+  <date><![CDATA[2026-01-06 11:25:09.000 UTC]]></date>
+>>>>>>> 92ccb63e (Added applicant profile creation)
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Manhattan]]></city>

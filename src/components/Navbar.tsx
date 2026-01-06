@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Briefcase, Menu, X, User, LogOut, ChevronDown } from 'lucide-react';
 import { useAuth } from '../lib/auth-context';
 import AuthModal from './AuthModal';
@@ -9,8 +9,12 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showJobsDropdown, setShowJobsDropdown] = useState(false);
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, userProfile, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Check if user is on onboarding page
+  const isOnboarding = location.pathname.startsWith('/onboarding/');
 
   // Close modal when user becomes authenticated
   useEffect(() => {
@@ -31,13 +35,20 @@ export default function Navbar() {
           <div className="flex justify-between h-16">
             {/* Logo on the left */}
             <div className="flex items-center">
-              <Link to="/about-us" className="flex items-center">
-                <span className="text-2xl font-bold text-gray-900">joblet.ai</span>
-              </Link>
+              {isOnboarding ? (
+                <div className="flex items-center cursor-not-allowed opacity-60">
+                  <span className="text-2xl font-bold text-gray-900">joblet.ai</span>
+                </div>
+              ) : (
+                <Link to="/about-us" className="flex items-center">
+                  <span className="text-2xl font-bold text-gray-900">joblet.ai</span>
+                </Link>
+              )}
             </div>
 
-            {/* Centered Navigation */}
-            <div className="hidden md:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
+            {/* Centered Navigation - Hide during onboarding */}
+            {!isOnboarding && (
+              <div className="hidden md:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">{/* Rest of navigation */}
               <nav className="flex space-x-8 py-3 items-center">
                 {/* Jobs Dropdown */}
                 <div
@@ -92,28 +103,24 @@ export default function Navbar() {
                 >
                   Contact
                 </Link>
-                {isAuthenticated && user?.role === 'EMPLOYER' && (
-                  <Link
-                    to="/employer/dashboard"
-                    className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
-                  >
-                    Dashboard
-                  </Link>
-                )}
               </nav>
             </div>
-            
+            )}
 
-            {/* Auth buttons on the right */}
+            {/* Auth buttons on the right - Show during onboarding with message */}
             <div className="hidden md:flex items-center space-x-4">
-              {isAuthenticated ? (
+              {isOnboarding ? (
+                <div className="text-sm text-gray-600 italic">
+                  Complete your profile to continue
+                </div>
+              ) : isAuthenticated ? (
                 <>
-                  <div className="flex items-center gap-2">
+                  <Link to="/dashboard" className="flex items-center gap-2">
                     <User className="h-5 w-5 text-gray-500" />
                     <span className="text-sm text-gray-700">
-                      {user?.firstName} {user?.lastName}
+                      {userProfile?.displayName}
                     </span>
-                  </div>
+                  </Link>
                   <button onClick={handleLogout} className="btn btn-outline-primary">
                     Logout
                   </button>
@@ -189,25 +196,16 @@ export default function Navbar() {
               >
                 Contact
               </Link>
-              {isAuthenticated && user?.role === 'EMPLOYER' && (
-                <Link
-                  to="/employer/dashboard"
-                  className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Dashboard
-                </Link>
-              )}
             </div>
             <div className="pt-4 pb-4 border-t border-gray-200">
               {isAuthenticated ? (
                 <div className="px-4 space-y-3">
-                  <div className="flex items-center gap-2">
+                  <Link to="/dashboard" className="flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
                     <User className="h-5 w-5 text-gray-500" />
                     <span className="text-sm text-gray-700">
-                      {user?.firstName} {user?.lastName}
+                      {userProfile?.displayName}
                     </span>
-                  </div>
+                  </Link>
                   <button
                     onClick={() => {
                       handleLogout();

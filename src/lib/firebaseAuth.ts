@@ -7,18 +7,22 @@ import {
   User,
   UserCredential,
 } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, googleProvider, db } from './firebase';
+import { auth, googleProvider } from './firebase';
+import { blogSupabase } from './blogSupabase';
 import { saveUserToSupabase } from './supabase';
-
 export interface UserProfile {
   uid: string;
   email: string;
   displayName: string;
-  role: 'jobseeker' | 'employer';
+  role?: 'jobseeker' | 'employer';
   phoneNumber?: string;
   address?: string;
   company?: string;
+  location?: string;
+  currentJobTitle?: string;
+  currentCompany?: string;
+  portfolioUrl?: string;
+  linkedinUrl?: string;
   createdAt: any;
   updatedAt: any;
 }
@@ -28,8 +32,7 @@ export const signUpWithEmail = async (
   email: string,
   password: string,
   displayName: string,
-  role: 'jobseeker' | 'employer',
-  additionalData?: { phoneNumber?: string; address?: string; company?: string }
+  additionalData?: { role?: 'jobseeker' | 'employer'; phoneNumber?: string; address?: string; company?: string }
 ): Promise<User> => {
   try {
     const userCredential: UserCredential = await createUserWithEmailAndPassword(
@@ -39,37 +42,48 @@ export const signUpWithEmail = async (
     );
     const user = userCredential.user;
 
-    // Update profile
+    // Update Firebase Auth profile
     await updateProfile(user, { displayName });
 
-    // Try to create user document in Firestore, but don't fail if offline
+    // Create user profile in Supabase
     try {
-      await setDoc(doc(db, 'users', user.uid), {
-        uid: user.uid,
-        email: user.email,
-        displayName,
-        role,
-        phoneNumber: additionalData?.phoneNumber || '',
-        address: additionalData?.address || '',
-        company: additionalData?.company || '',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    } catch (firestoreError: any) {
-      console.warn('Firestore operation failed (may be offline):', firestoreError.message);
-      // User is still created in Auth, just Firestore sync failed
-    }
+      // Split displayName into first and last name
+      const nameParts = displayName.trim().split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
 
-    // Sync to Supabase
-    try {
-      await saveUserToSupabase({
-        uid: user.uid,
-        email: user.email || '',
-        name: displayName,
-        role: role
-      });
-    } catch (sbError) {
-      console.error('Failed to sync to Supabase:', sbError);
+      // Generate username from email (before @ symbol)
+      const username = user.email?.split('@')[0] || `user_${user.uid.substring(0, 8)}`;
+      
+      // Map role: 'jobseeker' -> 'applicant', 'employer' -> 'employer'
+      const accountType = (additionalData?.role === 'employer') ? 'employer' : 'applicant';
+
+      const { error } = await blogSupabase.from('users').insert([
+        {
+          firebase_uid: user.uid,
+          email: user.email,
+          username: username,
+          first_name: firstName,
+          last_name: lastName,
+          account_type: accountType,
+          password_hash: 'firebase_auth', // Placeholder since Firebase handles authentication
+          phone: additionalData?.phoneNumber || null,
+          email_verified: user.emailVerified || false,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
+      ]);
+
+      if (error) {
+        console.error('Error creating user in Supabase:', error);
+        console.error('Error details:', { code: error.code, message: error.message, details: error.details });
+        throw error;
+      }
+      console.log('User profile created successfully in Supabase for:', user.uid);
+    } catch (supabaseError: any) {
+      console.error('Supabase operation failed:', supabaseError);
+      // User is created in Firebase Auth, but Supabase sync failed
+      // This is acceptable - user can still use the app
     }
 
     return user;
@@ -94,54 +108,83 @@ export const signInWithEmail = async (
 };
 
 // Sign in with Google
-export const signInWithGoogle = async (
-  role?: 'jobseeker' | 'employer'
-): Promise<User> => {
+export const signInWithGoogle = async (role?: 'jobseeker' | 'employer'): Promise<User> => {
   try {
     const userCredential = await signInWithPopup(auth, googleProvider);
     const user = userCredential.user;
 
-    // Try to get/create user document, but don't fail if Firestore is offline
+    // Get or create user in Supabase
     try {
-      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      // Check if user exists
+      const { data: existingUser, error: fetchError } = await blogSupabase
+        .from('users')
+        .select('*')
+        .eq('firebase_uid', user.uid)
+        .single();
 
-      if (!userDoc.exists()) {
-        // Create new user document if it doesn't exist
-        await setDoc(doc(db, 'users', user.uid), {
-          uid: user.uid,
-          email: user.email,
-          displayName: user.displayName || 'User',
-          role: role || 'jobseeker',
-          phoneNumber: user.phoneNumber || '',
-          address: '',
-          company: '',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        // Update last login time
-        await setDoc(
-          doc(db, 'users', user.uid),
-          { updatedAt: serverTimestamp() },
-          { merge: true }
-        );
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        // PGRST116 = no rows returned, which is expected for new users
+        console.error('Error checking user in Supabase:', fetchError);
       }
-    } catch (firestoreError: any) {
-      // Log but don't fail authentication if Firestore is offline
-      console.warn('Firestore operation failed (may be offline):', firestoreError.message);
-      // Authentication still succeeded even if Firestore sync failed
-    }
 
-    // Sync to Supabase
-    try {
-      await saveUserToSupabase({
-        uid: user.uid,
-        email: user.email || '',
-        name: user.displayName || 'User',
-        role: role || 'jobseeker'
-      });
-    } catch (sbError) {
-      console.error('Failed to sync to Supabase:', sbError);
+      if (!existingUser) {
+        console.log('Creating new user profile in Supabase for Google signin:', user.uid);
+        // Create new user profile
+        // Split displayName into first and last name
+        const displayName = user.displayName || 'User';
+        const nameParts = displayName.trim().split(' ');
+        const firstName = nameParts[0] || '';
+        const lastName = nameParts.slice(1).join(' ') || '';
+        
+        // Generate username from email
+        const username = user.email?.split('@')[0] || `user_${user.uid.substring(0, 8)}`;
+        
+        // Map role: 'jobseeker' -> 'applicant', 'employer' -> 'employer'
+        const accountType = (role === 'employer') ? 'employer' : 'applicant';
+
+        const { error: insertError } = await blogSupabase.from('users').insert([
+          {
+            firebase_uid: user.uid,
+            email: user.email,
+            username: username,
+            first_name: firstName,
+            last_name: lastName,
+            account_type: accountType,
+            password_hash: 'firebase_auth', // Placeholder since Firebase handles authentication
+            phone: user.phoneNumber || null,
+            email_verified: user.emailVerified || false,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          },
+        ]);
+
+        if (insertError) {
+          console.error('Error creating user in Supabase:', insertError);
+          console.error('Insert error details:', { code: insertError.code, message: insertError.message });
+        } else {
+          console.log('User profile created successfully in Supabase');
+        }
+      } else {
+        console.log('User already exists in Supabase, updating if needed');
+        // Update existing user - set account_type if provided and not already set
+        const updateData: any = { updated_at: new Date().toISOString() };
+        if (role && !existingUser.account_type) {
+          const accountType = (role === 'employer') ? 'employer' : 'applicant';
+          updateData.account_type = accountType;
+        }
+
+        const { error: updateError } = await blogSupabase
+          .from('users')
+          .update(updateData)
+          .eq('firebase_uid', user.uid);
+
+        if (updateError) {
+          console.error('Error updating user in Supabase:', updateError);
+        }
+      }
+    } catch (supabaseError: any) {
+      console.error('Supabase operation failed:', supabaseError);
+      // Authentication still succeeded even if Supabase sync failed
     }
 
     return user;
@@ -171,41 +214,88 @@ export const logOut = async (): Promise<void> => {
   }
 };
 
-// Get user profile from Firestore
-export const getUserProfile = async (uid: string): Promise<UserProfile | null> => {
+// Get user profile from Supabase using Firebase UID
+export const getUserProfile = async (firebaseUid: string): Promise<UserProfile | null> => {
   try {
-    const userDoc = await getDoc(doc(db, 'users', uid));
-    if (userDoc.exists()) {
-      return userDoc.data() as UserProfile;
-    }
-    return null;
-  } catch (error: any) {
-    // Handle offline error gracefully
-    if (error.code === 'unavailable' || error.message?.includes('offline')) {
-      console.warn('Firestore is offline, user profile unavailable');
+    const { data, error } = await blogSupabase
+      .from('users')
+      .select('*')
+      .eq('firebase_uid', firebaseUid)
+      .single();
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        // No rows returned - user doesn't exist yet
+        return null;
+      }
+      console.error('Error getting user profile:', error);
       return null;
     }
+
+    // Map Supabase format to UserProfile interface
+    // Convert account_type back to role format for compatibility
+    const role = data.account_type === 'applicant' ? 'jobseeker' : 'employer';
+    
+    return {
+      uid: data.user_id,
+      email: data.email,
+      displayName: `${data.first_name || ''} ${data.last_name || ''}`.trim() || 'User',
+      role: role as 'jobseeker' | 'employer',
+      phoneNumber: data.phone,
+      address: '',
+      company: '',
+      location: '',
+      currentJobTitle: '',
+      currentCompany: '',
+      portfolioUrl: '',
+      linkedinUrl: '',
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    };
+  } catch (error: any) {
     console.error('Error getting user profile:', error);
-    throw new Error(error.message);
+    return null;
   }
 };
 
-// Update user profile
+// Update user profile in Supabase
 export const updateUserProfile = async (
-  uid: string,
+  firebaseUid: string,
   data: Partial<UserProfile>
 ): Promise<void> => {
   try {
-    await setDoc(
-      doc(db, 'users', uid),
-      {
-        ...data,
-        updatedAt: serverTimestamp(),
-      },
-      { merge: true }
-    );
+    // Map UserProfile fields to Supabase column names
+    const updateData: any = {
+      updated_at: new Date().toISOString(),
+    };
+
+    if (data.displayName !== undefined) {
+      const nameParts = data.displayName.trim().split(' ');
+      updateData.first_name = nameParts[0] || '';
+      updateData.last_name = nameParts.slice(1).join(' ') || '';
+    }
+    if (data.role !== undefined) {
+      // Map 'jobseeker' -> 'applicant', 'employer' -> 'employer'
+      updateData.account_type = (data.role === 'employer') ? 'employer' : 'applicant';
+    }
+    if (data.phoneNumber !== undefined) updateData.phone = data.phoneNumber;
+    // Note: address, company, location, job titles, urls are not in the current table schema
+    // They would need to be added to the users table or stored in a separate profile table
+
+    const { error } = await blogSupabase
+      .from('users')
+      .update(updateData)
+      .eq('firebase_uid', firebaseUid);
+
+    if (error) {
+      console.error('Error updating user profile:', error);
+      throw new Error(error.message);
+    }
   } catch (error: any) {
     console.error('Error updating user profile:', error);
     throw new Error(error.message);
   }
 };
+
+
+

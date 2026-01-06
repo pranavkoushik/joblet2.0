@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User as FirebaseUser, onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase';
 import {
@@ -13,7 +13,7 @@ import {
 interface AuthContextType {
   user: FirebaseUser | null;
   userProfile: UserProfile | null;
-  loading: boolean;
+  isAuthenticating: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   loginWithGoogle: (role?: 'jobseeker' | 'employer') => Promise<{ success: boolean; error?: string }>;
@@ -21,8 +21,7 @@ interface AuthContextType {
     email: string,
     password: string,
     displayName: string,
-    role: 'jobseeker' | 'employer',
-    additionalData?: { phoneNumber?: string; address?: string; company?: string }
+    additionalData?: { role?: 'jobseeker' | 'employer'; phoneNumber?: string; address?: string; company?: string }
   ) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -33,26 +32,30 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [isAuthenticating, setIsAuthenticating] = useState(true);
 
   const refreshUser = async () => {
     const currentUser = auth.currentUser;
     if (currentUser) {
       try {
+        setIsAuthenticating(true);
         const profile = await getUserProfile(currentUser.uid);
         setUserProfile(profile);
       } catch (error) {
         console.error('Error fetching user profile:', error);
+      } finally {
+        setIsAuthenticating(false);
       }
     }
   };
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      setUser(firebaseUser);
       if (firebaseUser) {
         try {
+          setIsAuthenticating(true);
           const profile = await getUserProfile(firebaseUser.uid);
+          setUser(firebaseUser);
           setUserProfile(profile);
         } catch (error: any) {
           // Only log non-offline errors
@@ -60,11 +63,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             console.error('Error fetching user profile:', error);
           }
           setUserProfile(null);
+        } finally {
+          setIsAuthenticating(false);
         }
       } else {
+        setUser(null);
         setUserProfile(null);
+        setIsAuthenticating(false);
       }
-      setLoading(false);
     });
 
     return () => unsubscribe();
@@ -72,33 +78,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string) => {
     try {
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Request timeout - check your internet connection or ad blocker')), 10000)
-      );
-      
-      await Promise.race([signInWithEmail(email, password), timeoutPromise]);
+      setIsAuthenticating(true);
+      const user = await signInWithEmail(email, password);
+      if (user) {
+        const profile = await getUserProfile(user.uid);
+        setUser(user);
+        setUserProfile(profile);
+      }
       return { success: true };
     } catch (error) {
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Login failed',
       };
+    } finally {
+      setIsAuthenticating(false);
     }
   };
 
   const loginWithGoogle = async (role?: 'jobseeker' | 'employer') => {
     try {
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Request timeout - check your internet connection or ad blocker')), 15000)
-      );
-      
-      await Promise.race([signInWithGoogle(role), timeoutPromise]);
+      setIsAuthenticating(true);  
+      const user = await signInWithGoogle(role);
+      if (user) {
+        const profile = await getUserProfile(user.uid);
+        setUser(user);
+        setUserProfile(profile);
+      }
       return { success: true };
     } catch (error) {
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Google sign-in failed',
       };
+    } finally {
+      setIsAuthenticating(false);
+
     }
   };
 
@@ -106,19 +121,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email: string,
     password: string,
     displayName: string,
-    role: 'jobseeker' | 'employer',
-    additionalData?: { phoneNumber?: string; address?: string; company?: string }
+    additionalData?: { role?: 'jobseeker' | 'employer'; phoneNumber?: string; address?: string; company?: string }
   ) => {
     try {
-      await signUpWithEmail(email, password, displayName, role, additionalData);
+      setIsAuthenticating(true);
+      const user = await signUpWithEmail(email, password, displayName, additionalData);
+      if (user) {
+        // Since this is a new user, their profile is created during signUpWithEmail.
+        // We can fetch it to populate our context.
+        const profile = await getUserProfile(user.uid);
+        setUser(user);
+        setUserProfile(profile);
+      }
       return { success: true };
     } catch (error) {
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Registration failed',
       };
+    } finally {
+      setIsAuthenticating(false);
     }
   };
+
 
   const logout = async () => {
     try {
@@ -135,7 +160,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         userProfile,
-        loading,
+        isAuthenticating,
         isAuthenticated: !!user,
         login,
         loginWithGoogle,
@@ -156,4 +181,3 @@ export function useAuth() {
   }
   return context;
 }
-

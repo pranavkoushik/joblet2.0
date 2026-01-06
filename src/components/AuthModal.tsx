@@ -1,27 +1,42 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import { useAuth } from '../lib/auth-context';
-import { api } from '../lib/api';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from './ui/form';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
 
-const registerSchema = z.object({
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().min(1, 'Last name is required'),
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-  confirmPassword: z.string(),
-  role: z.enum(['JOB_SEEKER', 'EMPLOYER']),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
-});
+const registerSchema = z
+  .object({
+    firstName: z.string().min(1, 'First name is required'),
+    lastName: z.string().min(1, 'Last name is required'),
+    email: z.string().email('Invalid email address'),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
+    confirmPassword: z.string(),
+    role: z.enum(['jobseeker', 'employer'], {
+      required_error: 'You must select a role.',
+    }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
 
 type LoginForm = z.infer<typeof loginSchema>;
 type RegisterForm = z.infer<typeof registerSchema>;
@@ -32,33 +47,50 @@ interface AuthModalProps {
   initialMode?: 'login' | 'register';
 }
 
-export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalProps) {
+export default function AuthModal({
+  isOpen,
+  onClose,
+  initialMode = 'login',
+}: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showGoogleRoleSelection, setShowGoogleRoleSelection] = useState(false);
+  const [selectedGoogleRole, setSelectedGoogleRole] = useState<'jobseeker' | 'employer'>('jobseeker');
   const { login, register, loginWithGoogle } = useAuth();
+  const navigate = useNavigate();
 
   const loginForm = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
   });
 
   const registerForm = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      role: 'JOB_SEEKER',
+      role: 'jobseeker',
     },
   });
 
   const handleGoogleAuth = async () => {
     setError(null);
+    setShowGoogleRoleSelection(true);
+  };
+
+  const handleGoogleRoleConfirm = async () => {
     setLoading(true);
-    const result = await loginWithGoogle();
+    const result = await loginWithGoogle(selectedGoogleRole);
     setLoading(false);
-    
+
     if (result.success) {
+      setShowGoogleRoleSelection(false);
       onClose();
+      // Immediate redirect to onboarding for new Google users
+      const onboardingPath = selectedGoogleRole === 'employer' ? '/onboarding/recruiter' : '/onboarding/applicant';
+      navigate(onboardingPath);
     } else {
       setError(result.error || 'Google sign-in failed');
+      setShowGoogleRoleSelection(false);
     }
   };
 
@@ -67,7 +99,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
     setLoading(true);
     const result = await login(data.email, data.password);
     setLoading(false);
-    
+
     if (result.success) {
       onClose();
       loginForm.reset();
@@ -80,24 +112,79 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
     setError(null);
     setLoading(true);
     const displayName = `${data.firstName} ${data.lastName}`;
-    const role = data.role === 'JOB_SEEKER' ? 'jobseeker' : 'employer';
-    const result = await register(
-      data.email,
-      data.password,
-      displayName,
-      role
-    );
+    const result = await register(data.email, data.password, displayName, {
+      role: data.role,
+    });
     setLoading(false);
-    
+
     if (result.success) {
-      onClose();
       registerForm.reset();
+      onClose();
+      // Immediate redirect to onboarding based on selected role
+      const onboardingPath = data.role === 'employer' ? '/onboarding/recruiter' : '/onboarding/applicant';
+      navigate(onboardingPath);
     } else {
       setError(result.error || 'Registration failed');
     }
   };
 
   if (!isOpen) return null;
+
+  // Google role selection dialog
+  if (showGoogleRoleSelection) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 p-8">
+          <h2 className="text-2xl font-bold mb-4">Select Your Role</h2>
+          <p className="text-gray-600 mb-6">
+            Choose your role to continue with Google sign-in.
+          </p>
+
+          <div className="space-y-3 mb-6">
+            <button
+              onClick={() => setSelectedGoogleRole('jobseeker')}
+              className={`w-full p-4 border-2 rounded-lg text-left transition-colors ${
+                selectedGoogleRole === 'jobseeker'
+                  ? 'border-primary bg-primary/5'
+                  : 'border-gray-200 hover:border-gray-300'
+              }`}
+            >
+              <div className="font-semibold">Job Seeker</div>
+              <div className="text-sm text-gray-600">Looking for job opportunities</div>
+            </button>
+            <button
+              onClick={() => setSelectedGoogleRole('employer')}
+              className={`w-full p-4 border-2 rounded-lg text-left transition-colors ${
+                selectedGoogleRole === 'employer'
+                  ? 'border-primary bg-primary/5'
+                  : 'border-gray-200 hover:border-gray-300'
+              }`}
+            >
+              <div className="font-semibold">Recruiter</div>
+              <div className="text-sm text-gray-600">Hiring talent for your company</div>
+            </button>
+          </div>
+
+          <div className="flex gap-3">
+            <Button
+              onClick={() => setShowGoogleRoleSelection(false)}
+              variant="outline"
+              className="flex-1"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleGoogleRoleConfirm}
+              disabled={loading}
+              className="flex-1"
+            >
+              {loading ? 'Signing in...' : 'Continue'}
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
@@ -114,7 +201,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
             {mode === 'login' ? 'Welcome back' : 'Create an account'}
           </h2>
           <p className="text-gray-600 mb-6">
-            {mode === 'signin'
+            {mode === 'login'
               ? 'Sign in to continue to Joblet'
               : 'Join Joblet to find your dream job or hire talent'}
           </p>
@@ -124,6 +211,8 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
               onClick={() => {
                 setMode('login');
                 setError(null);
+                // Ensure login form fields are clean on mode switch
+                loginForm.reset({ email: '', password: '' });
               }}
               className={`flex-1 py-2 px-4 rounded-md font-medium transition-colors ${
                 mode === 'login'
@@ -137,6 +226,8 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
               onClick={() => {
                 setMode('register');
                 setError(null);
+                // Ensure register form fields are clean on mode switch
+                registerForm.reset({ role: 'jobseeker' } as any);
               }}
               className={`flex-1 py-2 px-4 rounded-md font-medium transition-colors ${
                 mode === 'register'
@@ -184,175 +275,204 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }: Au
               <div className="w-full border-t border-gray-300"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">or continue with email</span>
+              <span className="px-2 bg-white text-gray-500">
+                or continue with email
+              </span>
             </div>
           </div>
 
           {mode === 'login' ? (
-            <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-4">
-              <div>
-                <label className="label">Email</label>
-                <input
-                  type="email"
-                  {...loginForm.register('email')}
-                  className="input"
-                  placeholder="Enter your email"
-                />
-                {loginForm.formState.errors.email && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {loginForm.formState.errors.email.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="label">Password</label>
-                <input
-                  type="password"
-                  {...loginForm.register('password')}
-                  className="input"
-                  placeholder="Enter your password"
-                />
-                {loginForm.formState.errors.password && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {loginForm.formState.errors.password.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex items-center justify-between">
-                <label className="flex items-center">
-                  <input type="checkbox" className="mr-2" />
-                  <span className="text-sm text-gray-700">Remember me</span>
-                </label>
-                <a href="#" className="text-sm text-accent hover:underline">
-                  Forgot password?
-                </a>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full btn btn-primary"
+            <Form {...loginForm} key="login">
+              <form
+                onSubmit={loginForm.handleSubmit(onLoginSubmit)}
+                key="login-form"
+                className="space-y-4"
               >
-                {loading ? 'Signing in...' : 'Sign In'}
-              </button>
-            </form>
+                <FormField
+                  control={loginForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter your email"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={loginForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="Enter your password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="flex items-center justify-between">
+                  <label className="flex items-center">
+                    <input type="checkbox" className="mr-2" />
+                    <span className="text-sm text-gray-700">Remember me</span>
+                  </label>
+                  <a
+                    href="#"
+                    className="text-sm text-accent hover:underline"
+                  >
+                    Forgot password?
+                  </a>
+                </div>
+
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading ? 'Signing in...' : 'Sign In'}
+                </Button>
+              </form>
+            </Form>
           ) : (
-            <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="label">First Name</label>
-                  <input
-                    type="text"
-                    {...registerForm.register('firstName')}
-                    className="input"
-                    placeholder="John"
-                  />
-                  {registerForm.formState.errors.firstName && (
-                    <p className="mt-1 text-sm text-red-600">
-                      {registerForm.formState.errors.firstName.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="label">Last Name</label>
-                  <input
-                    type="text"
-                    {...registerForm.register('lastName')}
-                    className="input"
-                    placeholder="Doe"
-                  />
-                  {registerForm.formState.errors.lastName && (
-                    <p className="mt-1 text-sm text-red-600">
-                      {registerForm.formState.errors.lastName.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <label className="label">I am a</label>
-                <div className="flex gap-4">
-                  <label className="flex items-center">
-                    <input
-                      type="radio"
-                      value="JOB_SEEKER"
-                      {...registerForm.register('role')}
-                      className="mr-2"
-                    />
-                    <span className="text-sm">Job Seeker</span>
-                  </label>
-                  <label className="flex items-center">
-                    <input
-                      type="radio"
-                      value="EMPLOYER"
-                      {...registerForm.register('role')}
-                      className="mr-2"
-                    />
-                    <span className="text-sm">Employer</span>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label className="label">Email</label>
-                <input
-                  type="email"
-                  {...registerForm.register('email')}
-                  className="input"
-                  placeholder="Enter your email"
-                />
-                {registerForm.formState.errors.email && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {registerForm.formState.errors.email.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="label">Password</label>
-                <input
-                  type="password"
-                  {...registerForm.register('password')}
-                  className="input"
-                  placeholder="Enter your password"
-                />
-                {registerForm.formState.errors.password && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {registerForm.formState.errors.password.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="label">Confirm Password</label>
-                <input
-                  type="password"
-                  {...registerForm.register('confirmPassword')}
-                  className="input"
-                  placeholder="Confirm your password"
-                />
-                {registerForm.formState.errors.confirmPassword && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {registerForm.formState.errors.confirmPassword.message}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full btn btn-primary"
+            <Form {...registerForm} key="register">
+              <form
+                onSubmit={registerForm.handleSubmit(onRegisterSubmit)}
+                key="register-form"
+                className="space-y-4"
               >
-                {loading ? 'Creating account...' : 'Create Account'}
-              </button>
-            </form>
+                <FormField
+                  control={registerForm.control}
+                  name="role"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>Are you a...</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          value={field.value ?? 'jobseeker'}
+                          className="flex flex-row gap-4"
+                        >
+                          <FormItem className="flex items-center space-x-3 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="jobseeker" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Job Seeker
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-3 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="employer" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Recruiter
+                            </FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={registerForm.control}
+                    name="firstName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>First Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="John" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={registerForm.control}
+                    name="lastName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Last Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Doe" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={registerForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter your email"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={registerForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="Enter your password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={registerForm.control}
+                  name="confirmPassword"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Confirm Password</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="Confirm your password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" disabled={loading} className="w-full bg-primary text-white hover:bg-primary/90">
+                  {loading ? 'Creating account...' : 'Create Account'}
+                </Button>
+              </form>
+            </Form>
           )}
         </div>
       </div>
     </div>
   );
 }
-
