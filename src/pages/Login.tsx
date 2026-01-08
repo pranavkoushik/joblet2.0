@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth-context';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login, loginWithGoogle } = useAuth();
+  const { login, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -81,7 +81,7 @@ export default function LoginPage() {
     setLoading(true);
     setErrors({ email: '', password: '', general: '' });
     
-    const result = await loginWithGoogle();
+    const result = await signInWithGoogle();
     
     if (result.success) {
       navigate('/');

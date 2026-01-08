@@ -5,6 +5,7 @@ import {
   signUpWithEmail,
   signInWithEmail,
   signInWithGoogle,
+  signUpWithGoogle,
   logOut,
   getUserProfile,
   UserProfile,
@@ -16,7 +17,8 @@ interface AuthContextType {
   isAuthenticating: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  loginWithGoogle: (role?: 'jobseeker' | 'employer') => Promise<{ success: boolean; error?: string }>;
+  signInWithGoogle: () => Promise<{ success: boolean; error?: string }>;
+  signUpWithGoogle: (role: 'jobseeker' | 'employer') => Promise<{ success: boolean; error?: string }>;
   register: (
     email: string,
     password: string,
@@ -96,10 +98,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const loginWithGoogle = async (role?: 'jobseeker' | 'employer') => {
+  const signInWithGoogleHandler = async () => {
     try {
-      setIsAuthenticating(true);  
-      const user = await signInWithGoogle(role);
+      setIsAuthenticating(true);
+      const user = await signInWithGoogle();
       if (user) {
         const profile = await getUserProfile(user.uid);
         setUser(user);
@@ -113,7 +115,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       };
     } finally {
       setIsAuthenticating(false);
+    }
+  };
 
+  const signUpWithGoogleHandler = async (role: 'jobseeker' | 'employer') => {
+    try {
+      setIsAuthenticating(true);
+      const user = await signUpWithGoogle(role);
+      if (user) {
+        const profile = await getUserProfile(user.uid);
+        setUser(user);
+        setUserProfile(profile);
+      }
+      return { success: true };
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Google sign-up failed',
+      };
+    } finally {
+      setIsAuthenticating(false);
     }
   };
 
@@ -163,7 +184,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticating,
         isAuthenticated: !!user,
         login,
-        loginWithGoogle,
+        signInWithGoogle: signInWithGoogleHandler,
+        signUpWithGoogle: signUpWithGoogleHandler,
         register,
         logout,
         refreshUser,
