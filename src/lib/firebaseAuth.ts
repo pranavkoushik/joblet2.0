@@ -166,9 +166,10 @@ export const signInWithGoogle = async (role?: 'jobseeker' | 'employer'): Promise
         }
       } else {
         console.log('User already exists in Supabase, updating if needed');
-        // Update existing user - set account_type if provided and not already set
+        // Update existing user - set account_type if not already set
         const updateData: any = { updated_at: new Date().toISOString() };
-        if (role && !existingUser.account_type) {
+        if (!existingUser.account_type) {
+          // Default to 'applicant' if no role provided, otherwise use the provided role
           const accountType = (role === 'employer') ? 'employer' : 'applicant';
           updateData.account_type = accountType;
         }
