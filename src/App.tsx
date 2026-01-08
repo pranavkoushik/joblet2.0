@@ -4,7 +4,7 @@ import LandingPage from './pages/Landing';
 import JobListing from './components/JobListing';
 import JobDetails from './components/JobDetails';
 import ContactPage from './pages/Contact';
-import EmployerDashboard from './pages/EmployerDashboard';
+import EmployerDashboard from './pages/employer/dashboard/EmployerDashboard';
 import ReferAndEarn from './pages/ReferAndEarn';
 import AuthCallback from './components/AuthCallback';
 import BlogListing from './pages/BlogListing';
@@ -16,8 +16,13 @@ import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { HelmetProvider } from 'react-helmet-async';
 import ApplicantOnboardingNew from './pages/onboarding/ApplicantOnboardingNew';
-import RecruiterOnboarding from './pages/onboarding/Recruiter'; // This line was uncommented in a previous step
+import EmployerOnboarding from './pages/employer/onboarding/EmployerOnboarding';
+import EmployerRegister from './pages/employer/auth/Register'; // This line was uncommented in a previous step
+import CreateJob from './pages/employer/jobs/create/CreateJob';
+import CompanyProfile from './pages/employer/profile/CompanyProfile';
 import Dashboard from './pages/Dashboard';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import CompanyReview from './pages/admin/CompanyReview';
 
 const queryClient = new QueryClient();
 
@@ -52,23 +57,27 @@ function AppContent() {
     const checkOnboardingStatus = async () => {
       if (user && !isAuthenticating && userProfile && !hasCheckedOnboarding) {
         const hasRole = userProfile.role && userProfile.role !== undefined;
-        
+
         if (!hasRole) return;
 
-        const onboardingPaths = ['/onboarding/applicant', '/onboarding/recruiter'];
+        const onboardingPaths = ['/onboarding/applicant', '/onboarding/recruiter', '/employer/onboarding'];
         const isOnOnboardingPage = onboardingPaths.includes(location.pathname);
-        
+
         // For applicants, check if applicant profile exists
         if (userProfile.role === 'jobseeker') {
           try {
             const { getApplicantProfile } = await import('./lib/applicantService');
             const applicantProfile = await getApplicantProfile(user.uid);
-            
+
             const hasCompletedOnboarding = !!applicantProfile;
-            
+
             // If user needs onboarding but is not on an onboarding page, redirect them
             if (!hasCompletedOnboarding && !isOnOnboardingPage) {
               navigate('/onboarding/applicant', { replace: true });
+            }
+            // If onboarding is complete and user navigates to home, redirect to dashboard
+            else if (hasCompletedOnboarding && location.pathname === '/') {
+              navigate('/dashboard', { replace: true });
             }
             setHasCheckedOnboarding(true);
           } catch (error) {
@@ -78,8 +87,31 @@ function AppContent() {
             }
             setHasCheckedOnboarding(true);
           }
+        } else if (userProfile.role === 'employer') {
+          // For employers, check if recruiter profile with company_id exists
+          try {
+            const { recruiterService } = await import('./lib/recruiterService');
+            const recruiter = await recruiterService.getRecruiterByFirebaseUid(user.uid);
+            const hasCompletedOnboarding = !!recruiter?.company_id;
+
+            // If recruiter needs onboarding but is not on onboarding page, redirect
+            if (!hasCompletedOnboarding && !isOnOnboardingPage) {
+              navigate('/onboarding/recruiter', { replace: true });
+            }
+            // If onboarding is complete and user navigates to home, redirect to employer dashboard
+            else if (hasCompletedOnboarding && location.pathname === '/') {
+              navigate('/employer/dashboard', { replace: true });
+            }
+            setHasCheckedOnboarding(true);
+          } catch (error) {
+            // If recruiter profile doesn't exist, user needs onboarding
+            if (!isOnOnboardingPage) {
+              navigate('/onboarding/recruiter', { replace: true });
+            }
+            setHasCheckedOnboarding(true);
+          }
         } else {
-          // For employers, we'll need a similar check (TODO: implement recruiter profile check)
+          // Unknown role
           setHasCheckedOnboarding(true);
         }
       }
@@ -101,14 +133,19 @@ function AppContent() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="refer" element={<ReferAndEarn />} />
           <Route path="employer/dashboard" element={<EmployerDashboard />} />
+          <Route path="employer/profile" element={<CompanyProfile />} />
           <Route path="blog" element={<BlogListing />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="post-job" element={<PostJob />} />
           <Route path="onboarding/applicant" element={<ApplicantOnboardingNew />} />
-          <Route path="onboarding/recruiter" element={<RecruiterOnboarding />} />
+          <Route path="onboarding/recruiter" element={<EmployerOnboarding />} />
+          <Route path="employer/jobs/create" element={<CreateJob />} />
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="admin/dashboard" element={<AdminDashboard />} />
+          <Route path="admin/company/:id" element={<CompanyReview />} />
         </Route>
         <Route path="/auth/callback" element={<AuthCallback />} />
+        <Route path="employer/register" element={<EmployerRegister />} />
       </Routes>
     </>
   );

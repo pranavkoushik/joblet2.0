@@ -49,62 +49,62 @@ export default function Navbar() {
             {/* Centered Navigation - Hide during onboarding */}
             {!isOnboarding && (
               <div className="hidden md:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">{/* Rest of navigation */}
-              <nav className="flex space-x-8 py-3 items-center">
-                {/* Jobs Dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => setShowJobsDropdown(true)}
-                  onMouseLeave={() => setShowJobsDropdown(false)}
-                >
-                  <button className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
-                    Jobs
-
-                  </button>
-
-                  {/* Dropdown Menu */}
+                <nav className="flex space-x-8 py-3 items-center">
+                  {/* Jobs Dropdown */}
                   <div
-                    className={`absolute left-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50 transition-all duration-200 ${showJobsDropdown ? 'opacity-100 visible' : 'opacity-0 invisible'
-                      }`}
+                    className="relative"
+                    onMouseEnter={() => setShowJobsDropdown(true)}
+                    onMouseLeave={() => setShowJobsDropdown(false)}
                   >
-                    <div className="py-1">
-                      <Link
-                        to="/"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary"
-                        onClick={() => setShowJobsDropdown(false)}
-                      >
-                        Find Jobs
-                      </Link>
-                      <Link
-                        to="/post-job"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary"
-                        onClick={() => setShowJobsDropdown(false)}
-                      >
-                        Post a Job
-                      </Link>
+                    <button className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
+                      Jobs
+
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    <div
+                      className={`absolute left-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50 transition-all duration-200 ${showJobsDropdown ? 'opacity-100 visible' : 'opacity-0 invisible'
+                        }`}
+                    >
+                      <div className="py-1">
+                        <Link
+                          to="/"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary"
+                          onClick={() => setShowJobsDropdown(false)}
+                        >
+                          Find Jobs
+                        </Link>
+                        <Link
+                          to="/post-job"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary"
+                          onClick={() => setShowJobsDropdown(false)}
+                        >
+                          Post a Job
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* <Link
+                  {/* <Link
                   to="/pricing"
                   className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
                 >
                   Pricing
                 </Link> */}
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
-                >
-                  Blogs
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
-                >
-                  Contact
-                </Link>
-              </nav>
-            </div>
+                  <Link
+                    to="/blog"
+                    className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
+                  >
+                    Blogs
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary"
+                  >
+                    Contact
+                  </Link>
+                </nav>
+              </div>
             )}
 
             {/* Auth buttons on the right - Show during onboarding with message */}
@@ -115,7 +115,10 @@ export default function Navbar() {
                 </div>
               ) : isAuthenticated ? (
                 <>
-                  <Link to="/dashboard" className="flex items-center gap-2">
+                  <Link
+                    to={userProfile?.role === 'employer' ? '/employer/dashboard' : '/dashboard'}
+                    className="flex items-center gap-2"
+                  >
                     <User className="h-5 w-5 text-gray-500" />
                     <span className="text-sm text-gray-700">
                       {userProfile?.displayName}

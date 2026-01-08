@@ -95,6 +95,25 @@ export default function PostJob() {
     setSuccess(false);
 
     try {
+      // Get current user's company
+      const { useAuth } = await import('../lib/auth-context');
+      const { user } = useAuth();
+
+      if (!user) {
+        setError('You must be logged in to post a job');
+        setLoading(false);
+        return;
+      }
+
+      const { recruiterService } = await import('../lib/recruiterService');
+      const recruiter = await recruiterService.getRecruiterByFirebaseUid(user.uid);
+
+      if (!recruiter?.company_id) {
+        setError('You must complete your company profile before posting jobs');
+        setLoading(false);
+        return;
+      }
+
       // Generate Description HTML
       let formattedDescription = `<strong>Description</strong><br><p><u><b>Summary:</b></u></p><p>${data.description.replace(/\n/g, '<br />')}</p>`;
 
@@ -118,42 +137,39 @@ export default function PostJob() {
         formattedDescription += `</ul>`;
       }
 
-      const newJobId = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString();
-      const now = new Date().toISOString();
-
-      const newJobData: any = {
-        id: newJobId,
+      // Create job data for the jobs table
+      const jobData = {
+        company_id: recruiter.company_id,
         title: data.title,
-        company: data.companyName,
-        location: data.location,
         description: formattedDescription,
-        url: data.applyUrl,
-        image: null,
-        date: now,
-        salaryMin: null,
-        salaryMax: null,
-        currency: 'USD',
-        remote: data.isRemote,
-        jobType: 'manual',
-        industry: data.category,
-        sourceRef: newJobId,
-        createdAt: now,
-        updatedAt: now,
-        created_at: now, // Matches DB schema column
+        job_type: data.isRemote ? 'remote' : 'on-site',
+        location: data.location,
+        status: 'active',
+        published_at: new Date().toISOString()
       };
 
-      const response = await api.createJob(newJobData);
+      // Use Supabase to insert the job
+      const { supabase } = await import('../lib/supabase');
+      const { data: newJob, error: jobError } = await supabase
+        .from('jobs')
+        .insert([jobData])
+        .select()
+        .single();
 
-      if (response.success && response.data) {
-        setSuccess(true);
-        reset();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setError(response.error?.message || 'Failed to post job. Please try again.');
-      }
+      if (jobError) throw jobError;
+
+      setSuccess(true);
+      reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Redirect to dashboard after 2 seconds
+      setTimeout(() => {
+        navigate('/employer/dashboard');
+      }, 2000);
+
     } catch (err) {
       console.error(err);
-      setError('An unexpected error occurred.');
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred.');
     } finally {
       setLoading(false);
     }

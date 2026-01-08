@@ -5,6 +5,13 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIU
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+// Service role client for admin operations (bypasses RLS and schema cache issues)
+// ONLY use this for server-side or critical operations
+const supabaseServiceKey = import.meta.env.VITE_SUPABASE_SERVICE_KEY;
+export const supabaseAdmin = supabaseServiceKey
+  ? createClient(supabaseUrl, supabaseServiceKey)
+  : supabase; // Fallback to regular client if no service key
+
 // Contact form submission to Supabase
 export async function saveContactToSupabase(data: {
   name: string;
