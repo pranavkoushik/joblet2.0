@@ -107,13 +107,13 @@ export const signInWithEmail = async (
   }
 };
 
-// Sign in with Google
-export const signInWithGoogle = async (role?: 'jobseeker' | 'employer'): Promise<User> => {
+// Google Sign UP: requires role and ensures account_type is set/created
+export const signUpWithGoogle = async (role: 'jobseeker' | 'employer'): Promise<User> => {
   try {
     const userCredential = await signInWithPopup(auth, googleProvider);
     const user = userCredential.user;
 
-    // Get or create user in Supabase
+    // Create or update user in Supabase with provided role
     try {
       // Check if user exists
       const { data: existingUser, error: fetchError } = await blogSupabase
@@ -166,10 +166,9 @@ export const signInWithGoogle = async (role?: 'jobseeker' | 'employer'): Promise
         }
       } else {
         console.log('User already exists in Supabase, updating if needed');
-        // Update existing user - set account_type if not already set
+        // Update existing user - set account_type if not already set, using provided role
         const updateData: any = { updated_at: new Date().toISOString() };
         if (!existingUser.account_type) {
-          // Default to 'applicant' if no role provided, otherwise use the provided role
           const accountType = (role === 'employer') ? 'employer' : 'applicant';
           updateData.account_type = accountType;
         }
@@ -193,6 +192,66 @@ export const signInWithGoogle = async (role?: 'jobseeker' | 'employer'): Promise
     console.error('Error signing in with Google:', error);
 
     // Provide more helpful error messages
+    if (error.code === 'auth/unauthorized-domain') {
+      throw new Error('Please add localhost to authorized domains in Firebase Console (Authentication > Settings > Authorized domains)');
+    } else if (error.code === 'auth/popup-blocked') {
+      throw new Error('Pop-up was blocked. Please allow pop-ups for this site.');
+    } else if (error.code === 'auth/popup-closed-by-user') {
+      throw new Error('Sign-in cancelled.');
+    }
+
+    throw new Error(error.message || 'Google sign-up failed');
+  }
+};
+
+// Google Sign IN: no role prompt; backfill account_type only when safely inferred
+export const signInWithGoogle = async (): Promise<User> => {
+  try {
+    const userCredential = await signInWithPopup(auth, googleProvider);
+    const user = userCredential.user;
+
+    // Check user and backfill account_type only if inferable
+    try {
+      const { data: existingUser, error: fetchError } = await blogSupabase
+        .from('users')
+        .select('*')
+        .eq('firebase_uid', user.uid)
+        .single();
+
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        console.error('Error checking user in Supabase:', fetchError);
+      }
+
+      if (!existingUser) {
+        // Do not create a user without explicit role in sign-in path
+        return user;
+      }
+
+      if (!existingUser.account_type) {
+        try {
+          const { getApplicantProfile } = await import('./applicantService');
+          const applicantProfile = await getApplicantProfile(user.uid);
+          if (applicantProfile) {
+            const { error: updateError } = await blogSupabase
+              .from('users')
+              .update({ account_type: 'applicant', updated_at: new Date().toISOString() })
+              .eq('firebase_uid', user.uid);
+            if (updateError) {
+              console.error('Error backfilling account_type:', updateError);
+            }
+          }
+        } catch (e) {
+          // Ignore inference errors; continue sign-in
+        }
+      }
+    } catch (supabaseError: any) {
+      console.error('Supabase operation failed:', supabaseError);
+    }
+
+    return user;
+  } catch (error: any) {
+    console.error('Error signing in with Google:', error);
+
     if (error.code === 'auth/unauthorized-domain') {
       throw new Error('Please add localhost to authorized domains in Firebase Console (Authentication > Settings > Authorized domains)');
     } else if (error.code === 'auth/popup-blocked') {

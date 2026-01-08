@@ -175,7 +175,7 @@ export default function JobCard({ job, index }: JobCardProps) {
             console.log('Toggle bookmark for job:', job.id);
           }}
         >
-          <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-black' : ''}`} />
+          
         </button>
       </div>
 

@@ -52,14 +52,11 @@ function AppContent() {
     const checkOnboardingStatus = async () => {
       if (user && !isAuthenticating && userProfile && !hasCheckedOnboarding) {
         const hasRole = userProfile.role && userProfile.role !== undefined;
-        
-        if (!hasRole) return;
-
         const onboardingPaths = ['/onboarding/applicant', '/onboarding/recruiter'];
         const isOnOnboardingPage = onboardingPaths.includes(location.pathname);
         
         // For applicants, check if applicant profile exists
-        if (userProfile.role === 'jobseeker') {
+        if (userProfile.role === 'jobseeker' || !hasRole) {
           try {
             const { getApplicantProfile } = await import('./lib/applicantService');
             const applicantProfile = await getApplicantProfile(user.uid);
@@ -67,13 +64,13 @@ function AppContent() {
             const hasCompletedOnboarding = !!applicantProfile;
             
             // If user needs onboarding but is not on an onboarding page, redirect them
-            if (!hasCompletedOnboarding && !isOnOnboardingPage) {
+            if (!hasCompletedOnboarding && !isOnOnboardingPage && userProfile.role === 'jobseeker') {
               navigate('/onboarding/applicant', { replace: true });
             }
             setHasCheckedOnboarding(true);
           } catch (error) {
             // If applicant profile doesn't exist, user needs onboarding
-            if (!isOnOnboardingPage) {
+            if (!isOnOnboardingPage && userProfile.role === 'jobseeker') {
               navigate('/onboarding/applicant', { replace: true });
             }
             setHasCheckedOnboarding(true);

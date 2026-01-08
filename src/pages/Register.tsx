@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth-context';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const { register, loginWithGoogle } = useAuth();
+  const { register, signUpWithGoogle } = useAuth();
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<'jobseeker' | 'employer'>('jobseeker');
   const [formData, setFormData] = useState({
@@ -123,7 +123,7 @@ export default function RegisterPage() {
     setLoading(true);
     setErrors({ fullName: '', email: '', password: '', confirmPassword: '', agreeToTerms: '', general: '' });
     
-    const result = await loginWithGoogle(role);
+    const result = await signUpWithGoogle(role);
     
     if (result.success) {
       navigate('/');
