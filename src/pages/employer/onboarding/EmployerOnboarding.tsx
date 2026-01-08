@@ -274,7 +274,9 @@ export default function EmployerOnboarding() {
                                     </Button>
 
                                     {currentStep === steps.length - 1 ? (
-                                        <Button type="submit">Submit for Verification</Button>
+                                        <Button type="submit" disabled={isSubmitting}>
+                                            {isSubmitting ? 'Submitting...' : 'Submit for Verification'}
+                                        </Button>
                                     ) : (
                                         <Button type="button" onClick={nextStep}>Next</Button>
                                     )}
