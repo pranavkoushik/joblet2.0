@@ -1,8 +1,8 @@
 // Auto-generated snapshot for instant loading
-// Generated on 2026-01-08T17:01:46.822Z
+// Generated on 2026-01-08T20:21:34.278Z
 
 export const jobSnapshotXml = `<snapshot><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:46.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Houston]]></city>
@@ -48,7 +48,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[Texas]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:45.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[UAE]]></country>
   <city><![CDATA[Remote]]></city>
@@ -91,7 +91,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[Remote]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:50.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:44.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[UAE]]></country>
   <city><![CDATA[Remote]]></city>
@@ -134,7 +134,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[Remote]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:50.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:44.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Remote]]></city>
@@ -167,7 +167,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:45.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Remote]]></city>
@@ -200,53 +200,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
-  <advertiser><![CDATA[Scale AI]]></advertiser>
-  <country><![CDATA[Canada]]></country>
-  <city><![CDATA[Ottawa]]></city>
-  <referencenumber><![CDATA[151-expVer-1]]></referencenumber>
-  <description><![CDATA[<p>Join a global community of talented professionals to shape the future of AI. Earn up to \$15 USD/hr and additional rewards based on quality of submission.</p>
-<p>Outlier is committed to improving the intelligence & safety of AI models. <strong>Owned and operated by Scale AI</strong>, we’ve recently been featured in Forbes for partnering experts with top AI labs to provide the high quality data for LLMs. We believe AI can only perform as well as the data it’s trained on. That’s why <strong>we work with contributors from all over the world</strong>, who help <strong>improve AI models by providing expert human feedback</strong>. This data has <strong>led to AI advancements for the world's leading AI labs</strong> and large language model builders.<br /><br />We’ve built a <strong>best-in-class remote work platform for our freelance contributors</strong> to provide valuable, specialized skills, and we in turn strive to provide them with a positive experience based on our core pillars of reliability, transparency, and flexibility.</p>
-<p><strong>What you will be doing</strong></p>
-<p><strong>We are looking for someone who speaks fluent English to contribute their expertise toward training and refining cutting-edge AI systems.</strong></p>
-<ul>
-<li><strong>Adopt a “user mindset” </strong>to produce natural data to meet the realistic needs you have or would use AI for.</li>
-<li>Use the tool of <strong>rubrics </strong>to address user needs in a structured way.</li>
-<li><strong>Evaluate AI outputs</strong> by reviewing and ranking reasoning and problem-solving responses from large language models.</li>
-<li><strong>Contribute across projects</strong> depending on your specific skillset and experience.</li>
-</ul>
-<p><strong>What we’re looking for</strong></p>
-<ul>
-<li><strong>Education</strong>: Bachelor’s degree or higher (or currently enrolled).</li>
-<li><strong>Analytical and Problem-Solving Skills</strong>: Ability to develop complex, professional-level prompts and evaluate nuanced AI reasoning.</li>
-<li><strong>Strong Writing</strong>: Clear, concise, and engaging writing to explain decisions or critique responses.</li>
-<li><strong>Attention to Detail</strong>: Commitment to accuracy and ability to assess technical aspects of model outputs.<br /><br /><strong>Nice to Haves:</strong></li>
-<li>Experience in fields like literature, creative writing, history, philosophy, theology, etc.</li>
-<li>Prior writing or editorial experience (content strategist, technical writer, editor, etc.).</li>
-<li>Interest or background in AI, machine learning, or creative tech tools.</li>
-</ul>
-<p><strong>Compensation and benefits</strong></p>
-<p>Earn up to \$15 USD/hr, paid out weekly</p>
-<p>Rates vary based on quality, accuracy, and time spent. Paid via PayPal & AirTM</p>
-<p><strong>Free access to<br />Model Playground</strong></p>
-<p>Interact, experiment and engage with leading large language models free of cost</p>
-<p><strong>Flexible schedule and<br />time commitment</strong></p>
-<p>No contracts, no 9-to-5. You control your schedule. (Most experts spend 5-10 hours/week, up to 40 hours working from home</p>
-<p><strong>Join a global community of<br />Coding experts</strong></p>
-<p>Join a global network of experts contributing to advanced AI tools</p>
-<p><strong>Disclaimer:</strong> For non-core work, such as during initial project onboarding or project overtime phases, lower rates may apply. Certain projects offer incentive payments. Please review the payment terms for each project.</p>
-<p><strong>Equal Opportunity Employer: </strong>Outlier is committed to fostering a diverse and inclusive work environment. We welcome applicants from all backgrounds and celebrate diversity in our workforce.</p>]]></description>
-  <title><![CDATA[generalists]]></title>
-  <type><![CDATA[]]></type>
-  <url><![CDATA[https://tnl2.jometer.com/v2/job?jx=53an9faffb4994df6e4f97aa4106fafd3d07fGQAMJCTEAABAAAAAABSA&jz=52tt5b742ad03a1bc8f8bd79c83242914c0baGQAOMCAKAAAQAAABAAFA&jcid=JoveoClickId]]></url>
-  <cpa>USD 1.00</cpa>
-  <postalcode><![CDATA[]]></postalcode>
-  <cpc></cpc>
-  <company><![CDATA[Outlier AI]]></company>
-  <state><![CDATA[Ontario]]></state>
-  <category><![CDATA[]]></category>
-</job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:45.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[CA]]></country>
   <city><![CDATA[Remote]]></city>
@@ -292,7 +246,53 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:45.000 UTC]]></date>
+  <advertiser><![CDATA[Scale AI]]></advertiser>
+  <country><![CDATA[Canada]]></country>
+  <city><![CDATA[Ottawa]]></city>
+  <referencenumber><![CDATA[151-expVer-1]]></referencenumber>
+  <description><![CDATA[<p>Join a global community of talented professionals to shape the future of AI. Earn up to \$15 USD/hr and additional rewards based on quality of submission.</p>
+<p>Outlier is committed to improving the intelligence & safety of AI models. <strong>Owned and operated by Scale AI</strong>, we’ve recently been featured in Forbes for partnering experts with top AI labs to provide the high quality data for LLMs. We believe AI can only perform as well as the data it’s trained on. That’s why <strong>we work with contributors from all over the world</strong>, who help <strong>improve AI models by providing expert human feedback</strong>. This data has <strong>led to AI advancements for the world's leading AI labs</strong> and large language model builders.<br /><br />We’ve built a <strong>best-in-class remote work platform for our freelance contributors</strong> to provide valuable, specialized skills, and we in turn strive to provide them with a positive experience based on our core pillars of reliability, transparency, and flexibility.</p>
+<p><strong>What you will be doing</strong></p>
+<p><strong>We are looking for someone who speaks fluent English to contribute their expertise toward training and refining cutting-edge AI systems.</strong></p>
+<ul>
+<li><strong>Adopt a “user mindset” </strong>to produce natural data to meet the realistic needs you have or would use AI for.</li>
+<li>Use the tool of <strong>rubrics </strong>to address user needs in a structured way.</li>
+<li><strong>Evaluate AI outputs</strong> by reviewing and ranking reasoning and problem-solving responses from large language models.</li>
+<li><strong>Contribute across projects</strong> depending on your specific skillset and experience.</li>
+</ul>
+<p><strong>What we’re looking for</strong></p>
+<ul>
+<li><strong>Education</strong>: Bachelor’s degree or higher (or currently enrolled).</li>
+<li><strong>Analytical and Problem-Solving Skills</strong>: Ability to develop complex, professional-level prompts and evaluate nuanced AI reasoning.</li>
+<li><strong>Strong Writing</strong>: Clear, concise, and engaging writing to explain decisions or critique responses.</li>
+<li><strong>Attention to Detail</strong>: Commitment to accuracy and ability to assess technical aspects of model outputs.<br /><br /><strong>Nice to Haves:</strong></li>
+<li>Experience in fields like literature, creative writing, history, philosophy, theology, etc.</li>
+<li>Prior writing or editorial experience (content strategist, technical writer, editor, etc.).</li>
+<li>Interest or background in AI, machine learning, or creative tech tools.</li>
+</ul>
+<p><strong>Compensation and benefits</strong></p>
+<p>Earn up to \$15 USD/hr, paid out weekly</p>
+<p>Rates vary based on quality, accuracy, and time spent. Paid via PayPal & AirTM</p>
+<p><strong>Free access to<br />Model Playground</strong></p>
+<p>Interact, experiment and engage with leading large language models free of cost</p>
+<p><strong>Flexible schedule and<br />time commitment</strong></p>
+<p>No contracts, no 9-to-5. You control your schedule. (Most experts spend 5-10 hours/week, up to 40 hours working from home</p>
+<p><strong>Join a global community of<br />Coding experts</strong></p>
+<p>Join a global network of experts contributing to advanced AI tools</p>
+<p><strong>Disclaimer:</strong> For non-core work, such as during initial project onboarding or project overtime phases, lower rates may apply. Certain projects offer incentive payments. Please review the payment terms for each project.</p>
+<p><strong>Equal Opportunity Employer: </strong>Outlier is committed to fostering a diverse and inclusive work environment. We welcome applicants from all backgrounds and celebrate diversity in our workforce.</p>]]></description>
+  <title><![CDATA[generalists]]></title>
+  <type><![CDATA[]]></type>
+  <url><![CDATA[https://tnl2.jometer.com/v2/job?jx=53an9faffb4994df6e4f97aa4106fafd3d07fGQAMJCTEAABAAAAAABSA&jz=52tt5b742ad03a1bc8f8bd79c83242914c0baGQAOMCAKAAAQAAABAAFA&jcid=JoveoClickId]]></url>
+  <cpa>USD 1.00</cpa>
+  <postalcode><![CDATA[]]></postalcode>
+  <cpc></cpc>
+  <company><![CDATA[Outlier AI]]></company>
+  <state><![CDATA[Ontario]]></state>
+  <category><![CDATA[]]></category>
+</job><job>
+  <date><![CDATA[2026-01-08 17:38:45.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[United States]]></country>
   <city><![CDATA[Remote]]></city>
@@ -327,7 +327,7 @@ export const jobSnapshotXml = `<snapshot><job>
   <state><![CDATA[]]></state>
   <category><![CDATA[]]></category>
 </job><job>
-  <date><![CDATA[2026-01-08 15:12:51.000 UTC]]></date>
+  <date><![CDATA[2026-01-08 17:38:46.000 UTC]]></date>
   <advertiser><![CDATA[Scale AI]]></advertiser>
   <country><![CDATA[Remote]]></country>
   <city><![CDATA[Remote]]></city>

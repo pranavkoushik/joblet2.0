@@ -174,8 +174,6 @@ export default function EmployerOnboarding() {
                 // status: 'pending_review', // May not exist
             };
 
-            console.log("Submitting absolute minimal company data:", companyData);
-
             const company = await recruiterService.createCompany(companyData);
 
             // 2. Create/Update Recruiter Profile
